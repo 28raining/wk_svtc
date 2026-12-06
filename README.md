@@ -24,14 +24,14 @@ STATIC_SITE_DIR=../site CLUB_NAME="Silicon Valley Triathlon Club" pnpm dev:api
 ```bash
 # 1. Apply migrations & seed D1 (first time or after schema updates)
 cd .clubroster
-pnpm --filter @clubroster/api exec wrangler d1 migrations apply svtc-db --remote -c ../wrangler.svtc.jsonc
-pnpm --filter @clubroster/api exec wrangler d1 execute svtc-db --remote --file=../scripts/seed-svtc.sql -c ../wrangler.svtc.jsonc
+pnpm --filter @clubroster/api exec wrangler d1 migrations apply svtc-db --remote -c ../../../wrangler.svtc.jsonc
+pnpm --filter @clubroster/api exec wrangler d1 execute svtc-db --remote --file=../../../scripts/seed-svtc.sql -c ../../../wrangler.svtc.jsonc
 
 # 2. Set Worker secrets
-openssl rand -hex 32 | pnpm --filter @clubroster/api exec wrangler secret put SESSION_SECRET -c ../wrangler.svtc.jsonc
-openssl rand -hex 32 | pnpm --filter @clubroster/api exec wrangler secret put JWT_SECRET -c ../wrangler.svtc.jsonc
-pnpm --filter @clubroster/api exec wrangler secret put STRIPE_SECRET_KEY -c ../wrangler.svtc.jsonc
-pnpm --filter @clubroster/api exec wrangler secret put STRIPE_WEBHOOK_SECRET -c ../wrangler.svtc.jsonc
+openssl rand -hex 32 | pnpm --filter @clubroster/api exec wrangler secret put SESSION_SECRET -c ../../../wrangler.svtc.jsonc
+openssl rand -hex 32 | pnpm --filter @clubroster/api exec wrangler secret put JWT_SECRET -c ../../../wrangler.svtc.jsonc
+pnpm --filter @clubroster/api exec wrangler secret put STRIPE_SECRET_KEY -c ../../../wrangler.svtc.jsonc
+pnpm --filter @clubroster/api exec wrangler secret put STRIPE_WEBHOOK_SECRET -c ../../../wrangler.svtc.jsonc
 
 # 3. Build and deploy
 ../scripts/deploy-cf.sh
