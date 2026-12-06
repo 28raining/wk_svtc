@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Training &amp; Event Calendar — Silicon Valley Triathlon Club</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/sdk/clubroster.js" defer></script>
+    <script src="/nav.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand-link" href="/" aria-label="Silicon Valley Triathlon Club Home">
+          <img src="/assets/brand/svtc-logo.png" alt="Silicon Valley Triathlon Club" />
+        </a>
+        <nav class="nav-desktop" aria-label="Primary navigation">
+          <div class="nav-item">
+            <a class="nav-link" href="/membership.html">Membership</a>
+            <div class="nav-dropdown">
+              <a href="/membership.html">Membership Overview</a>
+              <a href="/join.html">Join / Renew</a>
+              <a href="/donate.html">Donate (501c3)</a>
+            </div>
+          </div>
+          <div class="nav-item">
+            <a class="nav-link" href="/swim.html">Training</a>
+            <div class="nav-dropdown">
+              <a href="/swim.html">Swim &amp; Water Dogs OWS</a>
+              <a href="/bike.html">Bike Rides &amp; Routes</a>
+              <a href="/run.html">Run &amp; Track Workouts</a>
+              <a href="/ntts.html">New to the Sport (NTTS)</a>
+              <a href="/team-accelerate.html">Team Accelerate</a>
+            </div>
+          </div>
+          <div class="nav-item"><a class="nav-link" href="/calendar.html">Calendar</a></div>
+          <div class="nav-item">
+            <a class="nav-link" href="/about.html">About</a>
+            <div class="nav-dropdown">
+              <a href="/about.html#core-values">Core Values</a>
+              <a href="/about.html#code-of-conduct">Code of Conduct</a>
+              <a href="/about.html#board">Board of Directors</a>
+              <a href="/about.html#coaches">Coaches</a>
+              <a href="/sponsorships.html">Sponsors</a>
+            </div>
+          </div>
+          <div class="nav-item"><a class="nav-link" href="/contact.html">Contact</a></div>
+          <div class="nav-item"><a class="nav-link" href="/members.html">Members</a></div>
+        </nav>
+        <div class="header-actions">
+          <cr-auth></cr-auth>
+          <button type="button" class="mobile-toggle" data-mobile-toggle aria-expanded="false" aria-label="Toggle menu">&#9776;</button>
+        </div>
+      </div>
+      <nav class="mobile-nav" data-mobile-nav aria-label="Mobile navigation">
+        <div class="mobile-nav-group">
+          <div class="mobile-nav-label">Training &amp; Programs</div>
+          <div class="mobile-nav-links">
+            <a href="/calendar.html">Calendar</a>
+            <a href="/swim.html">Swim &amp; OWS</a>
+            <a href="/bike.html">Bike Rides</a>
+            <a href="/run.html">Run &amp; Track</a>
+            <a href="/ntts.html">New to the Sport</a>
+            <a href="/team-accelerate.html">Team Accelerate</a>
+          </div>
+        </div>
+        <div class="mobile-nav-group">
+          <div class="mobile-nav-label">Club &amp; Membership</div>
+          <div class="mobile-nav-links">
+            <a href="/membership.html">Membership</a>
+            <a href="/join.html">Join / Renew</a>
+            <a href="/about.html">About SVTC</a>
+            <a href="/sponsorships.html">Sponsors</a>
+            <a href="/donate.html">Donate</a>
+            <a href="/contact.html">Contact Us</a>
+            <a href="/members.html">Members Area</a>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <section class="page-hero with-photo">
+      <img class="hero-media" src="/assets/photos/tile-bike.jpg" alt="SVTC athletes cycling together" />
+      <div class="hero-scrim"></div>
+      <div class="page-hero-inner">
+        <span class="eyebrow">Workouts &amp; Club Events</span>
+        <h1>SVTC Training Calendar</h1>
+        <p>Filter coached swims, group rides, track workouts, clinics, and social events. Sign in to view exact meet locations, times, and register in one click.</p>
+      </div>
+    </section>
+
+    <main class="section">
+      <div class="container">
+        <div class="notice-bar" style="margin-bottom:24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+          <div>
+            <strong>Privacy-First Schedule:</strong> Exact workout times, trailhead/pool addresses, and attendee counts unlock automatically when you sign in as an SVTC member.
+          </div>
+          <a href="/api/v1/events/calendar.ics" class="btn btn-outline" style="padding:7px 14px;font-size:13px;">Subscribe via iCal (.ics)</a>
+        </div>
+
+        <cr-calendar></cr-calendar>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <img src="/assets/brand/svtc-logo.png" alt="SVTC" />
+          <p style="margin:0 0 10px;font-size:14px;">Silicon Valley's largest, longest-running 501(c)(3) multisport club — welcoming athletes of all ages, backgrounds, and abilities.</p>
+          <p style="margin:0;font-size:13px;color:rgba(255,255,255,0.6);">PO Box 414, Cupertino, CA 95015</p>
+        </div>
+        <div>
+          <div class="footer-heading">Training</div>
+          <ul class="footer-links">
+            <li><a href="/swim.html">Swim &amp; Water Dogs</a></li>
+            <li><a href="/bike.html">Bike Rides</a></li>
+            <li><a href="/run.html">Run &amp; Track</a></li>
+            <li><a href="/ntts.html">New to the Sport (NTTS)</a></li>
+            <li><a href="/team-accelerate.html">Team Accelerate</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">About SVTC</div>
+          <ul class="footer-links">
+            <li><a href="/membership.html">Membership</a></li>
+            <li><a href="/about.html#core-values">Core Values &amp; Conduct</a></li>
+            <li><a href="/about.html#board">Board of Directors</a></li>
+            <li><a href="/about.html#coaches">Coaches</a></li>
+            <li><a href="/sponsorships.html">Sponsors</a></li>
+            <li><a href="/donate.html">Donate</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-heading">Member Tools</div>
+          <ul class="footer-links">
+            <li><a href="/calendar.html">Event Calendar</a></li>
+            <li><a href="/join.html">Join / Renew</a></li>
+            <li><a href="/members.html">Members Area</a></li>
+            <li><a href="/contact.html">Contact Us</a></li>
+            <li><a href="/coach">Coach Deck</a></li>
+            <li><a href="/admin">Board Admin</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>&copy; 2026 Silicon Valley Triathlon Club &middot; 501(c)(3) Nonprofit &middot; Powered by open-source <strong>ClubRoster</strong></div>
+        <div style="display:flex;gap:16px;flex-wrap:wrap;">
+          <a href="/api/v1/events/calendar.ics">iCal Feed</a>
+          <a href="/api/docs">API Docs</a>
+          <a href="/dev-inbox">Beta Inbox</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>

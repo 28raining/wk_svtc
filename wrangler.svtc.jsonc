@@ -1,0 +1,43 @@
+{
+  "$schema": ".clubroster/node_modules/wrangler/config-schema.json",
+  "name": "svtc-clubroster",
+  "main": ".clubroster/apps/api/src/worker.ts",
+  "compatibility_date": "2026-12-06",
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "assets": {
+    "directory": ".clubroster/dist-cf",
+    "binding": "ASSETS"
+  },
+  "vars": {
+    "NODE_ENV": "production",
+    "CLUB_NAME": "Silicon Valley Triathlon Club",
+    "CLUB_SHORT_NAME": "SVTC",
+    "CLUB_DOMAIN": "svtriclub.org",
+    // Note: switch EMAIL_PROVIDER to "cloudflare" once a sending domain is onboarded via
+    // `wrangler email sending enable <domain>` (currently falls back to /dev-inbox so beta login works).
+    "EMAIL_PROVIDER": "memory",
+    "EMAIL_FROM": "noreply@svtriclub.org",
+    "EMAIL_REPLY_TO": "info@svtriclub.org",
+    "DEMO_MODE": "false",
+    "ENABLE_DEV_INBOX": "true",
+    "AUTO_SEED": "false"
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "svtc-db",
+      "database_id": "4f6a1b73-2f21-40ad-93bc-900493d883f1",
+      "migrations_dir": ".clubroster/apps/api/migrations"
+    }
+  ],
+  "send_email": [
+    {
+      "name": "SEND_EMAIL"
+    }
+  ]
+}
