@@ -49,7 +49,7 @@
           <div class="nav-item"><a class="nav-link" href="/members.html">Members</a></div>
         </nav>
         <div class="header-actions">
-          <cr-auth></cr-auth>
+          <cr-auth><span class="skel-pill" aria-hidden="true"></span></cr-auth>
           <button type="button" class="mobile-toggle" data-mobile-toggle aria-expanded="false" aria-label="Toggle menu">&#9776;</button>
         </div>
       </div>
@@ -84,7 +84,6 @@
       <img class="hero-media" src="/assets/photos/hero-run.jpg" alt="Silicon Valley Triathlon Club athletes together in club kits" />
       <div class="hero-scrim"></div>
       <div class="hero-content">
-        <span class="eyebrow">501(c)(3) Nonprofit &middot; Silicon Valley's Multisport Community</span>
         <h1>Swim, bike, and run with Silicon Valley's largest triathlon club.</h1>
         <p>
           Coached pool swims, Santa Cruz open water swims, no-drop weekend rides, Tuesday track nights,
@@ -209,7 +208,12 @@
             </div>
             <a href="/calendar.html" style="font-weight:700;">View Full Calendar &rarr;</a>
           </div>
-          <cr-calendar limit="4" filters="false"></cr-calendar>
+          <cr-calendar limit="4" filters="false">
+            <div class="skel-stack" aria-hidden="true">
+              <div class="skel-card"><div class="skel-bar short"></div><div class="skel-bar title"></div><div class="skel-bar med"></div></div>
+              <div class="skel-card"><div class="skel-bar short"></div><div class="skel-bar title"></div><div class="skel-bar med"></div></div>
+            </div>
+          </cr-calendar>
         </div>
       </section>
 
@@ -239,10 +243,15 @@
           <div class="section-head">
             <div>
               <h2>Latest Club Announcements</h2>
-              <p class="section-subtitle">Full announcement bodies are emailed directly to members and unlocked here when signed in.</p>
+              <p class="section-subtitle">Club announcements are emailed directly to members and available here when signed in.</p>
             </div>
           </div>
-          <cr-announcements limit="3"></cr-announcements>
+          <cr-announcements limit="3">
+            <div class="skel-stack" aria-hidden="true">
+              <div class="skel-card"><div class="skel-bar short"></div><div class="skel-bar title"></div><div class="skel-bar med"></div></div>
+              <div class="skel-card"><div class="skel-bar short"></div><div class="skel-bar title"></div><div class="skel-bar med"></div></div>
+            </div>
+          </cr-announcements>
         </div>
       </section>
 

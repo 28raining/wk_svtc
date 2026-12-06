@@ -48,7 +48,7 @@
           <div class="nav-item"><a class="nav-link" href="/members.html">Members</a></div>
         </nav>
         <div class="header-actions">
-          <cr-auth></cr-auth>
+          <cr-auth><span class="skel-pill" aria-hidden="true"></span></cr-auth>
           <button type="button" class="mobile-toggle" data-mobile-toggle aria-expanded="false" aria-label="Toggle menu">&#9776;</button>
         </div>
       </div>
@@ -98,7 +98,13 @@
           <a href="/api/v1/events/calendar.ics" class="btn btn-outline" style="padding:7px 14px;font-size:13px;">Subscribe via iCal (.ics)</a>
         </div>
 
-        <cr-calendar></cr-calendar>
+        <cr-calendar>
+          <div class="skel-stack" aria-hidden="true">
+            <div class="skel-card"><div class="skel-bar short"></div><div class="skel-bar title"></div><div class="skel-bar med"></div></div>
+            <div class="skel-card"><div class="skel-bar short"></div><div class="skel-bar title"></div><div class="skel-bar med"></div></div>
+            <div class="skel-card"><div class="skel-bar short"></div><div class="skel-bar title"></div><div class="skel-bar med"></div></div>
+          </div>
+        </cr-calendar>
       </div>
     </main>
 

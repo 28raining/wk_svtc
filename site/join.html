@@ -48,7 +48,7 @@
           <div class="nav-item"><a class="nav-link" href="/members.html">Members</a></div>
         </nav>
         <div class="header-actions">
-          <cr-auth></cr-auth>
+          <cr-auth><span class="skel-pill" aria-hidden="true"></span></cr-auth>
           <button type="button" class="mobile-toggle" data-mobile-toggle aria-expanded="false" aria-label="Toggle menu">&#9776;</button>
         </div>
       </div>
@@ -96,7 +96,14 @@
           Already a member renewing? Simply enter your member email below or manage billing inside your <a href="/members.html"><strong>Members Area</strong></a>.
         </div>
 
-        <cr-join></cr-join>
+        <cr-join>
+          <div class="skel-card" aria-hidden="true">
+            <div class="skel-bar title"></div>
+            <div class="skel-bar med"></div>
+            <div class="skel-bar med"></div>
+            <div class="skel-bar short"></div>
+          </div>
+        </cr-join>
       </div>
     </main>
 

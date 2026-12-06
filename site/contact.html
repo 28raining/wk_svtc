@@ -48,7 +48,7 @@
           <div class="nav-item"><a class="nav-link" href="/members.html">Members</a></div>
         </nav>
         <div class="header-actions">
-          <cr-auth></cr-auth>
+          <cr-auth><span class="skel-pill" aria-hidden="true"></span></cr-auth>
           <button type="button" class="mobile-toggle" data-mobile-toggle aria-expanded="false" aria-label="Toggle menu">&#9776;</button>
         </div>
       </div>
@@ -95,7 +95,14 @@
             <p style="color:var(--svtc-muted);margin-bottom:20px;">
               Messages go directly to the SVTC board inbox. Include the relevant area (Membership, Coaching, Sponsorship, Volunteering, etc.) in your subject line.
             </p>
-            <cr-contact></cr-contact>
+            <cr-contact>
+          <div class="skel-card" aria-hidden="true">
+            <div class="skel-bar title"></div>
+            <div class="skel-bar med"></div>
+            <div class="skel-bar med"></div>
+            <div class="skel-bar short"></div>
+          </div>
+        </cr-contact>
           </div>
 
           <div style="display:grid;gap:20px;">

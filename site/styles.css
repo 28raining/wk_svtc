@@ -831,6 +831,61 @@ h4 {
   color: #1e3a8a;
 }
 
+/* ---------- Skeleton Loaders (prevent layout flash before SDK hydrates) ---------- */
+@keyframes svtc-shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.skel-stack {
+  display: grid;
+  gap: 16px;
+}
+
+.skel-card {
+  background: #ffffff;
+  border: 1px solid var(--svtc-border);
+  border-radius: 12px;
+  padding: 20px;
+  display: grid;
+  gap: 12px;
+}
+
+.skel-bar {
+  height: 14px;
+  border-radius: 6px;
+  background: linear-gradient(90deg, #edf2f7 25%, #f8fafc 50%, #edf2f7 75%);
+  background-size: 200% 100%;
+  animation: svtc-shimmer 1.4s ease-in-out infinite;
+}
+
+.skel-bar.title {
+  height: 20px;
+  width: 55%;
+}
+
+.skel-bar.short {
+  width: 32%;
+}
+
+.skel-bar.med {
+  width: 78%;
+}
+
+.skel-pill {
+  display: inline-block;
+  width: 118px;
+  height: 38px;
+  border-radius: 8px;
+  background: linear-gradient(90deg, #edf2f7 25%, #f8fafc 50%, #edf2f7 75%);
+  background-size: 200% 100%;
+  animation: svtc-shimmer 1.4s ease-in-out infinite;
+}
+
 /* ---------- Footer ---------- */
 .site-footer {
   background: var(--svtc-footer-bg);
