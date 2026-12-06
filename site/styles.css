@@ -886,6 +886,86 @@ h4 {
   animation: svtc-shimmer 1.4s ease-in-out infinite;
 }
 
+/* ---------- Compact Add-to-Calendar Popover ---------- */
+.cal-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.cal-sub-details {
+  position: relative;
+}
+
+.cal-sub-details summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.cal-sub-details summary::-webkit-details-marker {
+  display: none;
+}
+
+.cal-sub-popover {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  width: min(360px, calc(100vw - 48px));
+  background: #ffffff;
+  border: 1px solid var(--svtc-border);
+  border-radius: 14px;
+  box-shadow: 0 16px 40px rgba(9, 26, 44, 0.16);
+  padding: 18px;
+  z-index: 900;
+  font-size: 13px;
+  color: var(--svtc-body);
+}
+
+.cal-sub-popover h4 {
+  font-size: 15px;
+  margin: 0 0 6px;
+}
+
+.cal-sub-actions {
+  display: grid;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.cal-sub-actions a,
+.cal-sub-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 9px 12px;
+  border: 1px solid var(--svtc-border);
+  border-radius: 8px;
+  background: #ffffff;
+  color: var(--svtc-ink);
+  font-weight: 700;
+  font-size: 13px;
+  font-family: inherit;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.cal-sub-actions a:hover,
+.cal-sub-actions button:hover {
+  border-color: var(--svtc-blue);
+  color: var(--svtc-blue);
+  background: #f0f7ff;
+}
+
+.cal-sub-steps {
+  margin: 8px 0 0;
+  padding-left: 16px;
+  color: var(--svtc-muted);
+  line-height: 1.5;
+}
+
 /* ---------- Footer ---------- */
 .site-footer {
   background: var(--svtc-footer-bg);
