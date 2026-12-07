@@ -93,11 +93,9 @@
 
     <main class="section">
       <div class="container">
-        <div class="feature-split">
-          <div class="feature-media">
-            <img src="/assets/photos/donate.jpg" alt="SVTC Runner and Rider" />
-          </div>
+        <div class="feature-split" style="align-items:start;">
           <div>
+            <img src="/assets/photos/donate.jpg" alt="SVTC Runner and Rider" style="border-radius:16px;width:100%;aspect-ratio:16/10;object-fit:cover;box-shadow:0 12px 30px rgba(9,26,44,0.12);margin-bottom:24px;" />
             <h2>Support a Stronger Triathlon Community</h2>
             <p>
               We work hard to keep membership affordable so that SVTC remains inclusive and accessible to athletes of all backgrounds. Your tax-deductible generosity helps us:
@@ -111,9 +109,16 @@
             <p style="margin-top:14px;">
               We carefully balance income and expenses to ensure long-term sustainability, with an emergency fund protecting against unexpected costs so your support goes where it matters most.
             </p>
-            <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:20px;">
-              <a href="/contact.html" class="btn btn-sunset">Arrange a 501(c)(3) Donation or Employer Match &rarr;</a>
-            </div>
+          </div>
+          <div>
+            <cr-donate>
+              <div class="skel-card" aria-hidden="true">
+                <div class="skel-bar title"></div>
+                <div class="skel-bar med"></div>
+                <div class="skel-bar med"></div>
+                <div class="skel-bar short"></div>
+              </div>
+            </cr-donate>
           </div>
         </div>
       </div>

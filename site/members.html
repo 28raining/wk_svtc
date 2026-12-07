@@ -101,22 +101,28 @@
         </cr-member-profile>
 
         <section id="volunteer">
-          <div class="card-grid-3">
-            <div class="card">
-              <h3>Volunteer with SVTC</h3>
-              <p>SVTC is 100% volunteer-run. Help out at local race aid stations, club picnics, bike swaps, or coaching clinics to earn volunteer credits and give back to the community.</p>
-              <p><a href="/contact.html"><strong>Reach the Volunteer Director &rarr;</strong></a></p>
+          <cr-members-only
+            require-active="true"
+            heading="Active Member Resources: Slack, Sponsor Perks &amp; Volunteering"
+            message="Sign in as an active SVTC member to access SVTC Slack channels, member-only sponsor discount codes, and race volunteer sign-ups."
+          >
+            <div class="card-grid-3">
+              <div class="card">
+                <h3>Volunteer with SVTC</h3>
+                <p>SVTC is 100% volunteer-run. Help out at local race aid stations, club picnics, bike swaps, or coaching clinics to earn volunteer credits and give back to the community.</p>
+                <p><a href="/contact.html"><strong>Reach the Volunteer Director &rarr;</strong></a></p>
+              </div>
+              <div class="card">
+                <h3>Member Slack Community</h3>
+                <p>Coordinate member-led open water swims (<code>#member-led-swims</code>), gravel rides, trail runs, race carpools, workout notes, and gear swaps with fellow active SVTC members.</p>
+                <p><a href="https://svtriclub.slack.com" target="_blank" rel="noopener noreferrer"><strong>Open SVTC Slack &rarr;</strong></a></p>
+              </div>
+              <div class="card">
+                <h3>Coaches &amp; Board Tools</h3>
+                <p>Coaches can post weekly workout notes straight to Slack, check athletes in, and add walk-ups from <a href="/coach"><strong>Coach Deck</strong></a>. Board officers manage members, tiers, board roles, and Slack webhooks in <a href="/admin"><strong>Board Admin</strong></a>.</p>
+              </div>
             </div>
-            <div class="card">
-              <h3>Member Slack Community</h3>
-              <p>Coordinate member-led open water swims (<code>#member-led-swims</code>), gravel rides, trail runs, race carpools, and gear swaps with fellow active SVTC members.</p>
-              <p><a href="https://svtriclub.slack.com" target="_blank" rel="noopener noreferrer"><strong>Open SVTC Slack &rarr;</strong></a></p>
-            </div>
-            <div class="card">
-              <h3>Coaches &amp; Board Tools</h3>
-              <p>Coaches can check athletes in and add walk-ups poolside from <a href="/coach"><strong>Coach Deck</strong></a>. Board officers manage members, events, and emails in <a href="/admin"><strong>Board Admin</strong></a>.</p>
-            </div>
-          </div>
+          </cr-members-only>
         </section>
 
         <cr-directory>

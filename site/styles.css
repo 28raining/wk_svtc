@@ -79,6 +79,11 @@ h4 {
   margin-top: 0;
 }
 
+/* Prevent flash of members-only HTML before ClubRoster SDK registers <cr-members-only> */
+cr-members-only:not(:defined) {
+  display: none;
+}
+
 /* ---------- Header & Sticky Navigation ---------- */
 .site-header {
   position: sticky;

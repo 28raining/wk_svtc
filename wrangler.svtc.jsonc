@@ -18,9 +18,9 @@
     "CLUB_NAME": "Silicon Valley Triathlon Club",
     "CLUB_SHORT_NAME": "SVTC",
     "CLUB_DOMAIN": "svtriclub.org",
-    // Note: switch EMAIL_PROVIDER to "cloudflare" once a sending domain is onboarded via
-    // `wrangler email sending enable <domain>` (currently falls back to /dev-inbox so beta login works).
-    "EMAIL_PROVIDER": "memory",
+    // ClubRoster v0.3.1 persists to /dev-inbox before external delivery and falls back gracefully
+    // when ENABLE_DEV_INBOX=true until svtriclub.org is onboarded via `wrangler email sending enable`.
+    "EMAIL_PROVIDER": "cloudflare",
     "EMAIL_FROM": "noreply@svtriclub.org",
     "EMAIL_REPLY_TO": "info@svtriclub.org",
     "DEMO_MODE": "false",
