@@ -151,7 +151,7 @@ cr-members-only:not(:defined) {
 
 .nav-dropdown {
   position: absolute;
-  top: calc(100% + 4px);
+  top: 100%;
   left: 0;
   min-width: 220px;
   background: #ffffff;
@@ -159,10 +159,21 @@ cr-members-only:not(:defined) {
   border-radius: 12px;
   box-shadow: 0 14px 36px rgba(9, 26, 44, 0.14);
   padding: 8px;
+  margin-top: 6px;
   display: none;
   flex-direction: column;
   gap: 2px;
   z-index: 1100;
+}
+
+/* Invisible hover bridge so moving slowly from nav button to dropdown never closes it */
+.nav-dropdown::before {
+  content: "";
+  position: absolute;
+  top: -12px;
+  left: 0;
+  right: 0;
+  height: 12px;
 }
 
 .nav-item:hover .nav-dropdown,
