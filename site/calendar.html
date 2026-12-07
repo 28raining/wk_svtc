@@ -93,53 +93,6 @@
 
     <main class="section">
       <div class="container">
-        <div class="cal-toolbar">
-          <div style="font-size:14px;color:var(--svtc-muted);">
-            Filter workouts and club events by category, register in one click, or sync to your calendar.
-          </div>
-          <details class="cal-sub-details">
-            <summary class="btn btn-outline" style="padding:7px 14px;font-size:13px;">&#128197; Add to Calendar &#9662;</summary>
-            <div class="cal-sub-popover">
-              <h4>Sync SVTC Schedule to Your Calendar</h4>
-              <p style="margin:0;color:var(--svtc-muted);">
-                Subscribes to <strong>all upcoming SVTC workouts &amp; events</strong> (updates automatically as sessions are added).
-              </p>
-              <div class="cal-sub-actions">
-                <a id="cal-apple-link" href="/api/v1/events/calendar.ics"><span>Apple Calendar (iPhone / Mac)</span><span>&rarr;</span></a>
-                <a id="cal-google-link" href="https://calendar.google.com/calendar/u/0/r/settings/addbyurl" target="_blank" rel="noopener noreferrer"><span>Google Calendar</span><span>&rarr;</span></a>
-                <button type="button" id="cal-copy-btn"><span>Copy Calendar Link</span><span id="cal-copy-label">Copy</span></button>
-              </div>
-              <ol class="cal-sub-steps">
-                <li><strong>Apple / Outlook:</strong> Click <em>Apple Calendar</em> (or paste the copied link into <em>Add Calendar &rarr; From Internet</em>).</li>
-                <li><strong>Google Calendar:</strong> Click <em>Copy Calendar Link</em>, open <em>Google Calendar</em> above, and paste it into <strong>URL of calendar</strong>.</li>
-              </ol>
-            </div>
-          </details>
-        </div>
-
-        <script>
-          (() => {
-            const icsUrl = window.location.origin + "/api/v1/events/calendar.ics";
-            const apple = document.getElementById("cal-apple-link");
-            const google = document.getElementById("cal-google-link");
-            const copyBtn = document.getElementById("cal-copy-btn");
-            const copyLabel = document.getElementById("cal-copy-label");
-            if (apple) apple.href = icsUrl.replace(/^https?:/, "webcal:");
-            if (google) google.href = "https://calendar.google.com/calendar/render?cid=" + encodeURIComponent(icsUrl.replace(/^https?:/, "webcal:"));
-            if (copyBtn) {
-              copyBtn.addEventListener("click", async () => {
-                try {
-                  await navigator.clipboard.writeText(icsUrl);
-                  if (copyLabel) copyLabel.textContent = "Copied!";
-                  setTimeout(() => { if (copyLabel) copyLabel.textContent = "Copy"; }, 2000);
-                } catch {
-                  window.prompt("Copy this calendar URL:", icsUrl);
-                }
-              });
-            }
-          })();
-        </script>
-
         <cr-calendar>
           <div class="skel-stack" aria-hidden="true">
             <div class="skel-card"><div class="skel-bar short"></div><div class="skel-bar title"></div><div class="skel-bar med"></div></div>

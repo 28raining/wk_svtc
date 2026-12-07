@@ -1,17 +1,19 @@
 -- Idempotent seed script for Silicon Valley Triathlon Club (SVTC) on ClubRoster v0.3.1 D1
 
--- 1. Membership Tiers (with fixed Dec 31, 2027 expiration on Early Bird tiers!)
-INSERT INTO member_types (id, slug, name, description, price_cents, billing_interval, fixed_expires_at, active, created_at)
+-- 1. Membership Tiers (with Early Bird sale window + fixed Dec 31, 2027 expiration!)
+INSERT INTO member_types (id, slug, name, description, price_cents, billing_interval, fixed_expires_at, available_from, available_until, active, created_at)
 VALUES
-  ('svtc-tier-early-bird', '2027-early-bird', '2027 Early Bird (Nov 2026 - Dec 2027)', 'Full access to all SVTC coached swim, bike, and run workouts, member Slack channels, club meetings, social events, and sponsor discounts.', 13500, 'year', 1830297599000, 1, 1765000000000),
-  ('svtc-tier-senior', '2027-early-bird-senior', '2027 Early Bird Senior (60 and Older)', 'Discounted full-access membership for athletes age 60 and older covering Nov 2026 through Dec 2027.', 11500, 'year', 1830297599000, 1, 1765000000000),
-  ('svtc-tier-trial', 'one-month-trial', 'One Month Trial Membership', 'Try SVTC free for one month with full access to weekly workouts, pace groups, and club community.', 0, 'month', NULL, 1, 1765000000000)
+  ('svtc-tier-early-bird', '2027-early-bird', '2027 Early Bird (Nov 2026 - Dec 2027)', 'Full access to all SVTC coached swim, bike, and run workouts, member Slack channels, club meetings, social events, and sponsor discounts.', 13500, 'year', 1830297599000, 1793520000000, 1801468799000, 1, 1765000000000),
+  ('svtc-tier-senior', '2027-early-bird-senior', '2027 Early Bird Senior (60 and Older)', 'Discounted full-access membership for athletes age 60 and older covering Nov 2026 through Dec 2027.', 11500, 'year', 1830297599000, 1793520000000, 1801468799000, 1, 1765000000000),
+  ('svtc-tier-trial', 'one-month-trial', 'One Month Trial Membership', 'Try SVTC free for one month with full access to weekly workouts, pace groups, and club community.', 0, 'month', NULL, NULL, NULL, 1, 1765000000000)
 ON CONFLICT(slug) DO UPDATE SET
   name = excluded.name,
   description = excluded.description,
   price_cents = excluded.price_cents,
   billing_interval = excluded.billing_interval,
   fixed_expires_at = excluded.fixed_expires_at,
+  available_from = excluded.available_from,
+  available_until = excluded.available_until,
   active = excluded.active;
 
 -- 2. Mailing Lists
@@ -156,9 +158,27 @@ VALUES (
       { "id": "coaching", "label": "Coaching & Workouts", "email": "coaching@svtriclub.org" }
     ],
     "slackWebhooks": [],
+    "memberCommunityLinks": {
+      "slackEnabled": true,
+      "slackInviteUrl": "https://svtriclub.slack.com",
+      "stravaEnabled": true,
+      "stravaClubUrl": "https://www.strava.com/clubs/svtriclub"
+    },
     "donationsEnabled": true,
     "donationSuggestedAmountsCents": [2500, 5000, 10000, 25000],
-    "donationNote": "Silicon Valley Triathlon Club is a 501(c)(3) nonprofit. Your tax-deductible donation helps keep membership affordable, funds beginner clinics, and maintains club race-day canopies and gear."
+    "donationNote": "Silicon Valley Triathlon Club is a 501(c)(3) nonprofit. Your tax-deductible donation helps keep membership affordable, funds beginner clinics, and maintains club race-day canopies and gear.",
+    "privacy": {
+      "publicShowEventsList": true,
+      "publicShowEventTime": false,
+      "publicShowEventLocation": false,
+      "publicShowEventDescription": true,
+      "publicShowEventRoster": false,
+      "publicShowAnnouncementTitles": true,
+      "publicShowAnnouncementBodies": false
+    },
+    "pageVisibilityRules": [
+      { "path": "/kit.html", "access": "public" }
+    ]
   }',
   1765000000000
 )
