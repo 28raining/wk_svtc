@@ -18,10 +18,10 @@
     "CLUB_NAME": "Silicon Valley Triathlon Club",
     "CLUB_SHORT_NAME": "SVTC",
     "CLUB_DOMAIN": "svtriclub.org",
-    // ClubRoster v0.3.1 persists to /dev-inbox before external delivery and falls back gracefully
-    // when ENABLE_DEV_INBOX=true until svtriclub.org is onboarded via `wrangler email sending enable`.
-    "EMAIL_PROVIDER": "cloudflare",
-    "EMAIL_FROM": "noreply@svtriclub.org",
+    // Resend Free ($0/month: 3,000 emails/mo, up to 100/day).
+    // Using svtc.thepunchbowl.co.uk for beta sending; swap to noreply@svtriclub.org once svtriclub.org DNS is verified in Resend.
+    "EMAIL_PROVIDER": "resend",
+    "EMAIL_FROM": "Silicon Valley Triathlon Club <noreply@svtc.thepunchbowl.co.uk>",
     "EMAIL_REPLY_TO": "info@svtriclub.org",
     "DEMO_MODE": "false",
     "ENABLE_DEV_INBOX": "true",
@@ -34,10 +34,11 @@
       "database_id": "4f6a1b73-2f21-40ad-93bc-900493d883f1",
       "migrations_dir": ".clubroster/apps/api/migrations"
     }
-  ],
-  "send_email": [
-    {
-      "name": "SEND_EMAIL"
-    }
   ]
+  // Optional: uncomment if switching EMAIL_PROVIDER back to "cloudflare" on Workers Paid ($5/mo)
+  // "send_email": [
+  //   {
+  //     "name": "SEND_EMAIL"
+  //   }
+  // ]
 }
