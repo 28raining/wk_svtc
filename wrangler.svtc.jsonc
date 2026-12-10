@@ -24,7 +24,7 @@
     "EMAIL_FROM": "Silicon Valley Triathlon Club <noreply@will-kelsey.com>",
     "EMAIL_REPLY_TO": "info@svtriclub.org",
     "DEMO_MODE": "false",
-    "ENABLE_DEV_INBOX": "true",
+    "ENABLE_DEV_INBOX": "false",
     "AUTO_SEED": "false"
   },
   "d1_databases": [
