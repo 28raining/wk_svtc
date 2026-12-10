@@ -19,9 +19,9 @@
     "CLUB_SHORT_NAME": "SVTC",
     "CLUB_DOMAIN": "svtriclub.org",
     // Resend Free ($0/month: 3,000 emails/mo, up to 100/day).
-    // Using svtc.thepunchbowl.co.uk for beta sending; swap to noreply@svtriclub.org once svtriclub.org DNS is verified in Resend.
+    // Using will-kelsey.com for beta sending; swap to noreply@svtriclub.org once svtriclub.org DNS is verified in Resend.
     "EMAIL_PROVIDER": "resend",
-    "EMAIL_FROM": "Silicon Valley Triathlon Club <noreply@svtc.thepunchbowl.co.uk>",
+    "EMAIL_FROM": "Silicon Valley Triathlon Club <noreply@will-kelsey.com>",
     "EMAIL_REPLY_TO": "info@svtriclub.org",
     "DEMO_MODE": "false",
     "ENABLE_DEV_INBOX": "true",
