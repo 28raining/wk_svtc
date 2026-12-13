@@ -164,6 +164,14 @@ VALUES (
       "stravaEnabled": true,
       "stravaClubUrl": "https://www.strava.com/clubs/svtriclub"
     },
+    "emailTheme": {
+      "logoUrl": "https://svtc-clubroster.28raining.workers.dev/assets/brand/svtc-logo.png",
+      "logoHeightPx": 52,
+      "headerBgColor": "#ffffff",
+      "headerTextColor": "#0f2942",
+      "accentColor": "#0077cc",
+      "footerNote": "Silicon Valley Triathlon Club · 501(c)(3) Nonprofit · svtriclub.org"
+    },
     "donationsEnabled": true,
     "donationSuggestedAmountsCents": [2500, 5000, 10000, 25000],
     "donationNote": "Silicon Valley Triathlon Club is a 501(c)(3) nonprofit. Your tax-deductible donation helps keep membership affordable, funds beginner clinics, and maintains club race-day canopies and gear.",
