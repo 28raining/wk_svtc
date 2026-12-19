@@ -466,7 +466,6 @@ cr-members-only:not(:defined) {
   color: var(--svtc-muted);
   margin: 0;
   font-size: 16px;
-  max-width: 660px;
 }
 
 /* ---------- Mission Split ---------- */
