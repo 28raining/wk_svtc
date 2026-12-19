@@ -34,7 +34,14 @@
       "database_id": "4f6a1b73-2f21-40ad-93bc-900493d883f1",
       "migrations_dir": ".clubroster/apps/api/migrations"
     }
-  ]
+  ],
+  // Free Cloudflare Workers Cron Trigger (up to 5 free) powering:
+  //   - Scheduled Club Emails
+  //   - Automated Event Slack Auto-Posting (X hours before start)
+  //   - Automated Membership Renewal Reminder Emails
+  "triggers": {
+    "crons": ["*/15 * * * *"]
+  }
   // Optional: uncomment if switching EMAIL_PROVIDER back to "cloudflare" on Workers Paid ($5/mo)
   // "send_email": [
   //   {
