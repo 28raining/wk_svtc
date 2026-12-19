@@ -147,10 +147,9 @@ VALUES (
     "waiverVersion": "svtc-2026-v1",
     "waiverText": "I accept the Silicon Valley Triathlon Club (SVTC) Member Joining Agreement, Code of Conduct, and Liability Waiver (svtc-2026-v1) covering pool swims, open-water swims, group bike rides, track/trail runs, and club events.",
     "customProfileFields": [
-      { "key": "usatNumber", "label": "USAT #", "placeholder": "Optional USAT membership number", "required": false },
+      { "key": "usatNumber", "label": "USAT # (optional)", "placeholder": "Optional USAT membership number", "required": false },
       { "key": "emergencyContact", "label": "Emergency Contact", "placeholder": "Full name & phone number", "required": true },
-      { "key": "shirtSize", "label": "Club Shirt / Kit Size", "placeholder": "XS, S, M, L, XL, 2XL", "required": false },
-      { "key": "stravaUrl", "label": "Strava Profile URL", "placeholder": "https://www.strava.com/athletes/...", "required": false }
+      { "key": "stravaUrl", "label": "Strava Profile URL (optional)", "placeholder": "Optional — https://www.strava.com/athletes/...", "required": false }
     ],
     "contactRecipients": [
       { "id": "general", "label": "General Information", "email": "info@svtriclub.org" },
