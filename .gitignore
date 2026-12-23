@@ -1,6 +1,9 @@
 .clubroster/
 .wrangler/
+dist-cf/
 node_modules/
+video/out/
+video/.remotion/
 .DS_Store
 .env
 .env.*

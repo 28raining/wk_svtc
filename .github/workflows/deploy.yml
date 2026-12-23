@@ -33,45 +33,22 @@ jobs:
           rm -rf ./* .[!.]* ..?* 2>/dev/null || true
           git clone --depth 1 --branch "${GITHUB_REF_NAME:-main}" "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" .
 
-      - name: Clone ClubRoster
-        run: git clone --depth 1 https://github.com/28raining/clubroster.git .clubroster
-
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 12
-
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 24
-          cache: "pnpm"
-          cache-dependency-path: .clubroster/pnpm-lock.yaml
+          cache: "npm"
 
-      - name: Install ClubRoster dependencies
-        working-directory: .clubroster
-        run: pnpm install --frozen-lockfile
+      - name: Install ClubRoster and Wrangler
+        run: npm ci
 
-      - name: Apply pending D1 migrations
-        working-directory: .clubroster
+      - name: Migrate D1 & Deploy to Cloudflare Workers
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: pnpm --filter @clubroster/api exec wrangler d1 migrations apply svtc-db --remote -y -c "$GITHUB_WORKSPACE/wrangler.svtc.jsonc"
-
-      - name: Build ClubRoster with SVTC static site
-        working-directory: .clubroster
-        run: CLUB_SITE_DIR="$GITHUB_WORKSPACE/site" pnpm build:cf
-
-      - name: Deploy to Cloudflare Workers
-        working-directory: .clubroster
-        env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-        run: pnpm --filter @clubroster/api exec wrangler deploy -c "$GITHUB_WORKSPACE/wrangler.svtc.jsonc"
+        run: npx clubroster deploy
 
       - name: Sync optional app secrets to Cloudflare Worker (if set)
-        working-directory: .clubroster
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
@@ -91,6 +68,6 @@ jobs:
             if (Object.keys(out).length > 0) require("fs").writeFileSync(".cf-secrets.json", JSON.stringify(out));
           '
           if [ -f .cf-secrets.json ]; then
-            pnpm --filter @clubroster/api exec wrangler secret bulk "$PWD/.cf-secrets.json" -c "$GITHUB_WORKSPACE/wrangler.svtc.jsonc"
+            npx wrangler secret bulk .cf-secrets.json
             rm -f .cf-secrets.json
           fi

@@ -1,0 +1,17 @@
+{
+  "name": "svtc-website",
+  "private": true,
+  "description": "Silicon Valley Triathlon Club static website and Cloudflare Workers deployment powered by ClubRoster",
+  "scripts": {
+    "dev": "clubroster dev",
+    "prepare": "clubroster prepare",
+    "migrate": "clubroster migrate",
+    "deploy": "clubroster deploy"
+  },
+  "dependencies": {
+    "clubroster": "^0.4.0"
+  },
+  "devDependencies": {
+    "wrangler": "^4.0.0"
+  }
+}

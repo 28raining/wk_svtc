@@ -1,7 +1,7 @@
 {
-  "$schema": ".clubroster/node_modules/wrangler/config-schema.json",
+  "$schema": "node_modules/wrangler/config-schema.json",
   "name": "svtc-clubroster",
-  "main": ".clubroster/apps/api/src/worker.ts",
+  "main": "node_modules/clubroster/dist/worker.js",
   "compatibility_date": "2026-12-06",
   "observability": {
     "enabled": true,
@@ -10,7 +10,7 @@
     }
   },
   "assets": {
-    "directory": ".clubroster/dist-cf",
+    "directory": "./dist-cf",
     "binding": "ASSETS"
   },
   "vars": {
@@ -21,7 +21,7 @@
     // swap to svtriclub.org when onboarding the production club domain.
     "CLUB_DOMAIN": "will-kelsey.com",
     // Resend Free ($0/month: 3,000 emails/mo, up to 100/day).
-    // Using will-kelsey.com for beta sending; swap to noreply@svtriclub.org once svtriclub.org DNS is verified in Resend.
+    // Swap EMAIL_FROM to noreply@svtriclub.org once svtriclub.org DNS is verified in Resend.
     "EMAIL_PROVIDER": "resend",
     "EMAIL_FROM": "Silicon Valley Triathlon Club <noreply@will-kelsey.com>",
     "EMAIL_REPLY_TO": "info@svtriclub.org",
@@ -34,13 +34,14 @@
       "binding": "DB",
       "database_name": "svtc-db",
       "database_id": "4f6a1b73-2f21-40ad-93bc-900493d883f1",
-      "migrations_dir": ".clubroster/apps/api/migrations"
+      "migrations_dir": "node_modules/clubroster/migrations"
     }
   ],
   // Free Cloudflare Workers Cron Trigger (up to 5 free) powering:
   //   - Scheduled Club Emails
   //   - Automated Event Slack Auto-Posting (X hours before start)
   //   - Automated Membership Renewal Reminder Emails
+  //   - Waitlist 24h Offer Expiry
   "triggers": {
     "crons": ["*/15 * * * *"]
   }
